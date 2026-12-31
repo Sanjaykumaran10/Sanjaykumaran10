@@ -127,8 +127,8 @@ def fetch():
     repos=[]
     for page in range(1,101):
         url=f'https://api.github.com/users/{USERNAME}/repos?type=owner&per_page=100&page={page}'
-        # Unauthenticated public REST endpoint ensures private repositories never appear.
-        items=api(url)
+        # Authenticate to avoid shared-runner rate limits; filter public metadata below.
+        items=api(url,token)
         repos.extend(r for r in items if not r.get('private') and r.get('owner',{}).get('login','').lower()==USERNAME.lower())
         if len(items)<100: break
     langs=collections.Counter(r['language'] for r in repos if r.get('language') and not r.get('fork') and not r.get('archived') and r['name'].lower()!=USERNAME.lower())
