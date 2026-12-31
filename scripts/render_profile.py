@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Render profile graphics from public GitHub data using only the stdlib."""
-import argparse, collections, datetime as dt, html, json, math, os, pathlib, urllib.request
+import argparse, collections, datetime as dt, hashlib, html, json, math, os, pathlib, re, urllib.request
 
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 ASSETS=ROOT/'assets'
@@ -24,7 +24,7 @@ def render_activity(data):
     active=sum(d['count']>0 for d in days) if days is not None else '—'
     parts=[text(26,36,'Activity overview',20,TEXT,700),
            text(894,35,data.get('updated',''),12,MUTED,extra='text-anchor="end"')]
-    for i,(n,label) in enumerate([(data['repos'],'Public repositories'),(data['stars'],'Repository stars'),(total,'Year contributions'),(active,'Active days')]):
+    for i,(n,label) in enumerate([(data['repos'],'Public repositories'),(data['stars'],'Repository stars'),(total,'Visible contributions'),(active,'Active days')]):
         x=26+i*226
         parts.append(chip(x,83,n,label))
         if i: parts.append(f'<path d="M{x-15} 56v53" stroke="{BORDER}"/>')
@@ -34,7 +34,7 @@ def poly(points, color, stroke='none'):
     return f'<polygon points="{pts}" fill="{color}" stroke="{stroke}" stroke-width=".5"/>'
 def render_city(data):
     days=data.get('days')
-    parts=[text(26,37,'Contribution city',22,TEXT,700),text(26,60,'Every building represents a day of contribution activity.',13,MUTED)]
+    parts=[text(26,37,'Contribution city',22,TEXT,700),text(26,60,'Daily activity visible to the public GitHub API.',13,MUTED)]
     if days is None:
         parts.extend([text(460,147,'Awaiting the first GitHub refresh',20,ACCENT,700,extra='text-anchor="middle"'),text(460,176,'The city is generated from real contribution data.',13,MUTED,extra='text-anchor="middle"')])
         save('city.svg',panel(920,220,'Contribution city','Awaiting first refresh; no simulated data.', ''.join(parts)))
@@ -139,9 +139,24 @@ def fetch():
     days=[{'date':d['date'],'count':int(d['contributionCount'])} for w in calendar['weeks'] for d in w['contributionDays']]
     if not days or sum(d['count'] for d in days)!=calendar['totalContributions']: raise RuntimeError('Incomplete contribution calendar')
     return {'repos':len(repos),'stars':sum(r['stargazers_count'] for r in repos),'languages':dict(langs),'days':days,'updated':dt.datetime.now(dt.timezone.utc).date().isoformat()}
+def publish_versioned_cards():
+    """Use content-addressed paths so GitHub's image cache never serves old cards."""
+    readme=ROOT/'README.md'
+    source=readme.read_text()
+    for name in ('activity','city','languages'):
+        canonical=ASSETS/(name+'.svg')
+        digest=hashlib.sha256(canonical.read_bytes()).hexdigest()[:12]
+        versioned=ASSETS/f'{name}-{digest}.svg'
+        if not versioned.exists(): versioned.write_bytes(canonical.read_bytes())
+        for old in ASSETS.glob(f'{name}-*.svg'):
+            if old!=versioned and re.fullmatch(rf'{name}-[0-9a-f]{{12}}\.svg',old.name):
+                old.unlink()
+        source=re.sub(rf'\./assets/{name}(?:-[0-9a-f]{{12}})?\.svg',f'./assets/{versioned.name}',source)
+    if source!=readme.read_text(): readme.write_text(source)
+
 def main():
     parser=argparse.ArgumentParser(); parser.add_argument('--data',type=pathlib.Path); args=parser.parse_args()
     data=json.loads(args.data.read_text()) if args.data else fetch()
     ASSETS.mkdir(exist_ok=True)
-    render_activity(data); render_city(data); render_languages(data); render_projects()
+    render_activity(data); render_city(data); render_languages(data); render_projects(); publish_versioned_cards()
 if __name__=='__main__': main()

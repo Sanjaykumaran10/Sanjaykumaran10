@@ -15,7 +15,7 @@ I build backend systems, automation tools, and practical applications. I'm curre
 <img src="./assets/city.svg" width="100%" alt="Isometric city visualization of GitHub contribution activity over the past year">
 <img src="./assets/languages.svg" width="100%" alt="Primary language breakdown across public original repositories">
 
-<sub>Statistics refresh daily. Language chart counts repositories by primary language, not lines of code.</sub>
+<sub>Statistics refresh daily. Contributions reflect activity visible to the public GitHub API; private activity is excluded. Language chart counts repositories by primary language, not lines of code.</sub>
 
 ## Engineering toolkit
 
