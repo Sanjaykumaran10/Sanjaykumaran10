@@ -25,33 +25,6 @@ I build backend systems, automation tools, and practical applications. I'm curre
 
 **Currently exploring:** DSA · System Design · Distributed Systems · Cloud & Networking
 
-<details>
-<summary><strong>Full project technology stack (119 skills and tools)</strong></summary>
-
-Technologies used across my projects and professional work. Lab setups and test integrations are labeled separately.
-
-**Languages & web foundations:** Java · Kotlin · Python · C++17 · SQL · Oracle PL/SQL · JavaScript · TypeScript · HTML5 · CSS3 · Bash
-
-**Backend & distributed systems:** Spring Boot · Spring Data JPA · Hibernate · Spring Security · Flask · REST APIs · OpenAPI / Swagger · Apache Kafka · Transactional outbox · JWT · BCrypt
-
-**Databases & data engineering:** Oracle Database · PostgreSQL · Neon · Redis · SQLite · Room · Cloud Firestore · Flyway · IndexedDB · LocalStorage · ETL · pandas · scikit-learn · Random Forest
-
-**Web & interactive visualization:** Angular · Angular Material · RxJS · Three.js · WebGL 2 · Canvas 2D · Anime.js · Chart.js · Highcharts · PWA · Service Workers · Web Speech API · SVG
-
-**Android & native development:** Android SDK · Android WebView · Android NDK · JNI · Jetpack Compose · Material 3 · Android XML layouts · Android Custom Tabs · App Widgets · WorkManager · AlarmManager · Android Notifications · Android Keystore · Android Biometrics · Volley · Google Maps SDK · Google Location Services · Qt 6 Widgets
-
-**AI, automation & integrations:** Whisper.cpp · Google Gemini API · Anthropic Claude API · PayPal Orders API (sandbox) · Firebase Authentication · Firebase Cloud Messaging · Firebase Security Rules · Google Sign-In · n8n · Greenhouse Job Board API · Tavily API · Telegram Bot API · Automic · IoT prototyping
-
-**Security & testing:** AES-GCM · PBKDF2 · HMAC-SHA256 · SHA-256 · JUnit · Testcontainers · Playwright · Jasmine · Karma · CTest · Node.js test runner · Python unittest
-
-**Build, delivery & infrastructure:** Git · GitHub · GitHub Actions · Vercel · Docker · Docker Compose · Node.js · npm · Maven · Gradle · Android Studio · CMake · Nginx · esbuild
-
-**Infrastructure labs & test integrations:** Kubernetes (lab) · kind (lab) · Terraform (lab) · AWS CloudFormation (template) · Amazon EC2 (template) · AWS IAM / SSM (template) · Caddy (deployment config) · Prometheus (monitoring lab) · Grafana (monitoring lab) · Micrometer (metrics) · AdMob (test integration) · Google UMP (test integration)
-
-</details>
-
-[Explore the technical skills and project stacks on my portfolio](https://portfolio-psi-six-95.vercel.app/#skills)
-
 ## Featured projects
 
 <table>
