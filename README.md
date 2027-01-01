@@ -11,8 +11,8 @@ I build backend systems, automation tools, and practical applications. I'm curre
 
 ## GitHub activity
 
-<img src="./assets/activity-917f4fc418c4.svg" width="100%" alt="Public repository count, total repository stars, contribution count, and active days">
-<img src="./assets/city-87d2853fa757.svg" width="100%" alt="Isometric city visualization of GitHub contribution activity over the past year">
+<img src="./assets/activity-6a0ed94e4861.svg" width="100%" alt="Public repository count, total repository stars, contribution count, and active days">
+<img src="./assets/city-b22ea44cebc1.svg" width="100%" alt="Isometric city visualization of GitHub contribution activity over the past year">
 <img src="./assets/languages-f2b9448d48b6.svg" width="100%" alt="Primary language breakdown across public original repositories">
 
 <sub>Statistics refresh daily. Contributions reflect activity visible to the public GitHub API; private activity is excluded. Language chart counts repositories by primary language, not lines of code.</sub>
